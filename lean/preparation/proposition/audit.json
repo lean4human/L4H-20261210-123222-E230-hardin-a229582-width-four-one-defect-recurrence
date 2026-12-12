@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Height one has four cells with indices zero to three. The total Lean definition at height zero lies outside the sequence.",
+      "clause": "array-shape-and-palette",
+      "conclusion": "The cardinality counts each array satisfying both predicates once, as required in the OEIS heading.",
+      "definitions": "Fin n indexes the rows, Fin 4 the columns and Fin 3 the available labels 0, 1 and 2.",
+      "dependencies": "Mathlib supplies the finite function space and its universal finset. The target decides both filter predicates on these finite arrays.",
+      "hypotheses": "The source sequence starts at positive heights, and its colour labels may be unused in an individual array.",
+      "nonvacuity": "The normalized row 0, 0, 1, 0 is an array at height one with exactly one equal-endpoint bond.",
+      "quantifiers": "For every positive height, the finite filter ranges over all arrays of that height and the specified width.",
+      "scope_and_credit": "The 2013 R. H. Hardin entry supplies the array shape and palette for the width-four sequence A229582.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The final row has no outgoing cross-row bonds. In both families the column pairs avoid wrapping at the right edge.",
+      "clause": "bonds",
+      "conclusion": "The recursion visits each horizontal and antidiagonal bond once, using the endpoint orders displayed in the manuscript.",
+      "definitions": "The within-row column pair is (j,j+1), and the across-row pair is (j+1,j) from the earlier row to the later row.",
+      "dependencies": "List.ofFn presents rows in increasing order. The defects and tailDefects recursions use H within a row and V between consecutive rows.",
+      "hypotheses": "The starting column lies in Fin 3. The recursion on the row list creates cross-row tests between successive existing rows only.",
+      "nonvacuity": "At height one three horizontal bonds are available. At height two there are also three antidiagonal bonds.",
+      "quantifiers": "Every existing row contributes its three horizontal bonds, and every successive row pair contributes its three antidiagonal bonds.",
+      "scope_and_credit": "OEIS NAME gives the two bond directions. The frozen coordinates follow their explicit interpretation in the fixed A229582 archive.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At height one only horizontal defects contribute. At any height the final row contributes its own horizontal bonds.",
+      "clause": "exactly-one-defect",
+      "conclusion": "The filter accepts exactly one monochromatic bond across the array and excludes totals of zero or at least two.",
+      "definitions": "bondDefects filters the finite bond set by equality of the entries. defects sums the cardinalities over the row list.",
+      "dependencies": "The count depends only on equality in Fin 3 and on the prescribed nonwrapping horizontal and antidiagonal bond sets.",
+      "hypotheses": "The array enters the count when the defect total equals one and its row-major order satisfies the normalization predicate.",
+      "nonvacuity": "In the normalized row 0, 0, 1, 0 only the first horizontal bond has equal endpoints.",
+      "quantifiers": "For each array the count sums over every allowed bond, and one test requires the entire sum to equal one.",
+      "scope_and_credit": "The equality to one implements “with exactly one mistake” in the OEIS NAME for A229582.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a nonempty array the first entry is zero. At height one the comparisons are within the row from left to right.",
+      "clause": "row-major-introduction",
+      "conclusion": "An occurrence of 1 requires an earlier 0, and an occurrence of 2 requires earlier occurrences of both 0 and 1.",
+      "definitions": "finProdFinEquiv ranks a cell by four times its row index plus its column index, and the order comparison is strict.",
+      "dependencies": "The target uses finite order and equality. The upstream module unfolds Canonical to the same quantifiers at lines 83–90.",
+      "hypotheses": "The obligation is triggered by an entry that occurs. Any unused colours may be above the used ones.",
+      "nonvacuity": "The row 0, 0, 1, 0 omits colour 2 and satisfies normalization as well as the exact-one condition.",
+      "quantifiers": "For each cell i and each colour b smaller than A i there is an earlier cell j with entry b.",
+      "scope_and_credit": "The Hardin entry specifies introduction in row-major 0..2 order, and the fixed archive spells out the normalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The sequence includes the one-row case. The total Lean function also handles an empty array outside any index used in the recurrence.",
+      "clause": "indexing",
+      "conclusion": "At shift zero the three counts have heights 4, 3 and 2. Later shifts raise all three heights by one.",
+      "definitions": "The number n in Fin n is the number of rows, and Fin n and Fin 4 provide the zero-based cell coordinates.",
+      "dependencies": "The indexing uses the OEIS OFFSET and the target Fin domains. The recurrence range is encoded by a natural shift.",
+      "hypotheses": "The OEIS OFFSET 1,1 gives the first sequence index. The recurrence has its own starting threshold in the FORMULA line.",
+      "nonvacuity": "The original shows counts 6, 116 and 1620 at indices 1, 2 and 3. Shift zero gives the first requested identity.",
+      "quantifiers": "The OEIS sequence is indexed by positive row counts. Rows and columns within each array begin at coordinate zero.",
+      "scope_and_credit": "The indexing belongs to A229582. Its initial numerical values are source context and do not add a target assumption.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At shift zero, the count at height four equals the integer expression using the counts at heights three and two.",
+      "clause": "integer-arithmetic",
+      "conclusion": "The integer identity uses coefficient 18 on the preceding count and coefficient minus 81 on the count two indices back.",
+      "definitions": "The annotation on the left fixes the equality type as ℤ, so both right-hand counts are cast to integers.",
+      "dependencies": "Mathlib supplies the integer casts and operations, and the finite counts are defined earlier in Target.lean.",
+      "hypotheses": "The recurrence contains a negative term. Integer arithmetic preserves the subtraction for all of the counts.",
+      "nonvacuity": "At every shift the three finite counts have integer casts, so the integer equality is defined throughout the stated domain.",
+      "quantifiers": "For every recurrence shift, the equality relates three natural cardinalities viewed as integers.",
+      "scope_and_credit": "Integer arithmetic preserves the subtraction in the empirical expression at source line 232 and agrees with the fixed upstream result.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Shift zero gives n = 4, and the empirical statement starts there. All three Lean array heights are expressed as natural sums.",
+      "clause": "universal-recurrence",
+      "conclusion": "The target asserts the positive identity a(n) = 18 a(n−1) − 81 a(n−2) in ℤ for every index in the source range.",
+      "definitions": "The function a is the normalized exact-one count. Its three arguments n, n−1 and n−2 become t+4, t+3 and t+2.",
+      "dependencies": "The equality uses the frozen count and integer arithmetic, and the independent fixed TrureTuring theorem supplies the proof in Solution.lean.",
+      "hypotheses": "The sole index bound on the claimed recurrence is n greater than three. The count fixes the geometry and the palette.",
+      "nonvacuity": "The natural shift ranges over an infinite domain beginning at zero, with three defined finite array counts at each shift.",
+      "quantifiers": "Each integer n at least four has exactly one natural shift t = n−4, and every natural shift gives an n in the source range.",
+      "scope_and_credit": "The empirical line is undated within the entry credited to Hardin in 2013. The dated 2018 Barker formulas have separate lines.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0b8e53a68132bd57de36a30ba4e3e187f0677d5f7dc70f2ab450de1e0951f1fc",
+  "repository": "lean4human/L4H-20261210-123222-E230-hardin-a229582-width-four-one-defect-recurrence",
+  "reviewer_operation": "site-review-9VlH2tcdcIUaIzi4CT8bDiI6nqk1b80U1teZyB2hz-o",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The OEIS NAME, OFFSET and first FORMULA line and the fixed archive’s explicit bond coordinates give the entire width-four assertion. The bilingual input and frozen Lean clauses agree on the finite array, both bond families, exact defect test, row-major colour order, index conventions, integer arithmetic and universal recurrence. The two dated Barker formulas are separate from the empirical line.",
+  "source_digest": "e61f75f0705dd6a33b81dddbc93ee10d04ce711d3d4dad9f01f4e2f17d45c0d7",
+  "target_id": "proposition"
+}

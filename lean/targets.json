@@ -24,6 +24,30 @@
           "value": "给定前三项，递推即可确定任意正高度的四列数组中，按颜色首次出现顺序归一化且恰有一条同色边的着色数。"
         }
       },
+      "review": {
+        "boundary_cases": "Only existing endpoints contribute, so height one has no cross-row bonds. The minimum recurrence index is four, with predecessor indices three and two.",
+        "correspondence": {
+          "conclusion": "The source asserts the integer equality with coefficients 18 and −81 on the previous one and two counts.",
+          "correspondence": "The finite domains, ordered row list, two bond finsets and exact filter match the source definition. Putting n = t+4 gives the Lean equation term by term.",
+          "definitions": "The array has n rows, four columns and labels 0, 1, 2. Equal endpoints give a defect and colours are introduced in strict row-major order.",
+          "hypotheses": "The recurrence applies at every integer height at least four. The counted arrays have exactly one defect, allow unused colours and include only bonds with both endpoints in the array.",
+          "reviewer": "site-review-9VlH2tcdcIUaIzi4CT8bDiI6nqk1b80U1teZyB2hz-o",
+          "scope": "The request covers the empirical recurrence for width four. Barker’s formulas need the stated initial counts and a conversion. Other widths have their own source coordinates.",
+          "source_statement": "OEIS A229582 NAME at local HTML line 131, OFFSET at line 184 and the first FORMULA line at 232 give the complete empirical recurrence for this count."
+        },
+        "dependencies": "The frozen target uses Mathlib for finite domains, ranks, cardinalities and integer arithmetic. Solution.lean cites a prior theorem that adds no premise to the target.",
+        "domains": "Cells use Fin n × Fin 4 and colours use Fin 3. Counts are natural cardinalities, the sequence starts at one and the equality is in ℤ at every natural shift.",
+        "evidence": {
+          "audit_sha256": "a275a8beafaf9d2b04858c69a42d1b558c9d712399296be1701a6fd85078c6b9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0b8e53a68132bd57de36a30ba4e3e187f0677d5f7dc70f2ab450de1e0951f1fc"
+        },
+        "nonvacuity": "The row 0, 0, 1, 0 realizes both predicates at height one. The equation is defined for every natural shift, including the first shift t = 0.",
+        "preparer": "site-publication-3389629570cbcc75478d4e1c20dd04328828ac21",
+        "reviewer": "site-review-9VlH2tcdcIUaIzi4CT8bDiI6nqk1b80U1teZyB2hz-o",
+        "source_sha256": "e61f75f0705dd6a33b81dddbc93ee10d04ce711d3d4dad9f01f4e2f17d45c0d7",
+        "target_digest": "86dc9641e25c257bee07605cf94fb6bb93eeb0a3c13c0d0cfa1541f05520f450"
+      },
       "source": {
         "authors": [
           "R. H. Hardin"
@@ -34,7 +58,7 @@
         "revision": "3389629570cbcc75478d4e1c20dd04328828ac21",
         "sha256": "e61f75f0705dd6a33b81dddbc93ee10d04ce711d3d4dad9f01f4e2f17d45c0d7"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "86dc9641e25c257bee07605cf94fb6bb93eeb0a3c13c0d0cfa1541f05520f450"
     }
   }

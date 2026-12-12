@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$, let $a(n)$ count the arrays with $n$ rows and four columns and entries in $\\{0,1,2\\}$ that satisfy both conditions below.",
+      "id": "array-shape-and-palette",
+      "lean_fragment": "def HardinA229582Target.a (n : ℕ) : ℕ :=\n  (Finset.univ.filter fun A : Fin n × Fin 4 → Fin 3 =>",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The bonds join $(i,j)$ to $(i,j+1)$ within a row and $(i,j+1)$ to $(i+1,j)$ across successive rows, whenever both endpoints lie in the array.",
+      "id": "bonds",
+      "lean_fragment": "def HardinA229582Target.horizontal : Finset (Fin 4 × Fin 4) :=\n  Finset.univ.image fun j : Fin 3 => (j.castSucc, j.succ)\n\ndef HardinA229582Target.antidiagonal : Finset (Fin 4 × Fin 4) :=\n  Finset.univ.image fun j : Fin 3 => (j.succ, j.castSucc)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Exactly one bond has equal colours at its two endpoints.",
+      "id": "exactly-one-defect",
+      "lean_fragment": "HardinA229582Target.defects HardinA229582Target.horizontal HardinA229582Target.antidiagonal\n      (List.ofFn fun i j => A (i, j)) = 1 ∧ HardinA229582Target.Normal A).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Scan the array in row-major order, from left to right in each row and from top to bottom across rows. Whenever a colour occurs, all smaller colours must already have occurred. Some colours may be unused.",
+      "id": "row-major-introduction",
+      "lean_fragment": "def HardinA229582Target.Normal {n : ℕ} (A : Fin n × Fin 4 → Fin 3) : Prop :=\n  ∀ (i : Fin n × Fin 4) (b : Fin 3), b < A i →\n    ∃ j : Fin n × Fin 4, finProdFinEquiv j < finProdFinEquiv i ∧ A j = b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sequence starts at $n=1$. Row and column indices start at zero.",
+      "id": "indexing",
+      "lean_fragment": "def HardinA229582Target.a (n : ℕ) : ℕ :=\n  (Finset.univ.filter fun A : Fin n × Fin 4 → Fin 3 =>",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The recurrence is interpreted in $\\mathbb{Z}$.",
+      "id": "integer-arithmetic",
+      "lean_fragment": "∀ t : ℕ, (HardinA229582Target.a (t + 4) : ℤ) =\n    18 * HardinA229582Target.a (t + 3) - 81 * HardinA229582Target.a (t + 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that for every integer $n\\ge 4$,\n$$\na(n)=18a(n-1)-81a(n-2)?\n$$",
+      "id": "universal-recurrence",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ t : ℕ, (HardinA229582Target.a (t + 4) : ℤ) =\n    18 * HardinA229582Target.a (t + 3) - 81 * HardinA229582Target.a (t + 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3389629570cbcc75478d4e1c20dd04328828ac21",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target counts literal four-column arrays with the two source bond directions, exactly one monochromatic bond and row-major colour introduction. The recurrence is an integer equality at every natural shift from height four.",
+      "credit": "OEIS credits the entry to R. H. Hardin on 26 September 2013. The recurrence line has no separate date. TrureTuring issue #30580 records the width-four claim, and the fixed TrureTuring declaration HardinA229582Strip.result proves it.",
+      "motivation": "OEIS lists terms of the normalized width-four count and records an empirical recurrence. Together with the first three terms, a universal recurrence determines all subsequent terms.",
+      "statement": "For each positive integer $n$, let $a(n)$ count the arrays with $n$ rows and four columns and entries in $\\{0,1,2\\}$ that satisfy both conditions below.\n\n- Exactly one bond has equal colours at its two endpoints. The bonds join $(i,j)$ to $(i,j+1)$ within a row and $(i,j+1)$ to $(i+1,j)$ across successive rows, whenever both endpoints lie in the array.\n- Scan the array in row-major order, from left to right in each row and from top to bottom across rows. Whenever a colour occurs, all smaller colours must already have occurred. Some colours may be unused.\n\nIs it true that for every integer $n\\ge 4$,\n$$\na(n)=18a(n-1)-81a(n-2)?\n$$",
+      "title": "Hardin’s recurrence for width-four one-defect three-colourings (OEIS A229582)"
+    },
+    "zh": {
+      "contribution": "冻结目标直接计数四列数组，按横边与相邻行反对角边判断恰有一次同色，并实施按行优先的颜色引入顺序。递推是从四行起适用于每个自然数平移的整数等式。",
+      "credit": "OEIS 条目于 2013 年 9 月 26 日署名 R. H. Hardin，经验递推行未另署日期。TrureTuring 议题 #30580 登记宽四断言，固定提交中的 HardinA229582Strip.result 已证明该命题。",
+      "motivation": "OEIS 列出了经颜色归一化的四列数组计数，并给出一条经验递推。给定前三项后，普遍成立的递推可以确定之后的每一项。",
+      "statement": "对每个正整数 $n$，令 $a(n)$ 为满足下列两个条件的 $n$ 行四列数组的个数，数组的元素取自 $\\{0,1,2\\}$。\n\n- 恰有一条边的两个端点同色。同一行内连接 $(i,j)$ 与 $(i,j+1)$，相邻两行间连接 $(i,j+1)$ 与 $(i+1,j)$。每条边的两个端点都必须在数组内。\n- 按行扫描数组，各行从左到右，各行之间从上到下。每当一种颜色出现时，所有比它小的颜色都必须已经出现。允许有颜色未使用。\n\n问对每个整数 $n\\ge 4$，是否都有\n$$\na(n)=18a(n-1)-81a(n-2)?\n$$",
+      "title": "OEIS A229582 中 Hardin 的宽四单缺陷三着色递推"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-123222-E230-hardin-a229582-width-four-one-defect-recurrence",
+  "review_scope": {
+    "boundary_cases": "Only existing endpoints contribute, so height one has no cross-row bonds. The minimum recurrence index is four, with predecessor indices three and two.",
+    "correspondence": {
+      "conclusion": "The source asserts the integer equality with coefficients 18 and −81 on the previous one and two counts.",
+      "correspondence": "The finite domains, ordered row list, two bond finsets and exact filter match the source definition. Putting n = t+4 gives the Lean equation term by term.",
+      "definitions": "The array has n rows, four columns and labels 0, 1, 2. Equal endpoints give a defect and colours are introduced in strict row-major order.",
+      "hypotheses": "The recurrence applies at every integer height at least four. The counted arrays have exactly one defect, allow unused colours and include only bonds with both endpoints in the array.",
+      "reviewer": "site-review-9VlH2tcdcIUaIzi4CT8bDiI6nqk1b80U1teZyB2hz-o",
+      "scope": "The request covers the empirical recurrence for width four. Barker’s formulas need the stated initial counts and a conversion. Other widths have their own source coordinates.",
+      "source_statement": "OEIS A229582 NAME at local HTML line 131, OFFSET at line 184 and the first FORMULA line at 232 give the complete empirical recurrence for this count."
+    },
+    "dependencies": "The frozen target uses Mathlib for finite domains, ranks, cardinalities and integer arithmetic. Solution.lean cites a prior theorem that adds no premise to the target.",
+    "domains": "Cells use Fin n × Fin 4 and colours use Fin 3. Counts are natural cardinalities, the sequence starts at one and the equality is in ℤ at every natural shift.",
+    "nonvacuity": "The row 0, 0, 1, 0 realizes both predicates at height one. The equation is defined for every natural shift, including the first shift t = 0.",
+    "preparer": "site-publication-3389629570cbcc75478d4e1c20dd04328828ac21",
+    "reviewer": "site-review-9VlH2tcdcIUaIzi4CT8bDiI6nqk1b80U1teZyB2hz-o",
+    "source_sha256": "e61f75f0705dd6a33b81dddbc93ee10d04ce711d3d4dad9f01f4e2f17d45c0d7",
+    "target_digest": "86dc9641e25c257bee07605cf94fb6bb93eeb0a3c13c0d0cfa1541f05520f450"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. H. Hardin"
+    ],
+    "locator": "A229582, first FORMULA line, “Empirical: a(n) = 18*a(n-1) - 81*a(n-2) for n>3.”",
+    "path": "README.md",
+    "prior_credit": "The OEIS entry by R. H. Hardin records the recurrence as empirical. TrureTuring issue #30580 registers its width-four assertion. The fixed TrureTuring theorem result proves it for the literal normalized array count at every index from four onward.",
+    "revision": "3389629570cbcc75478d4e1c20dd04328828ac21",
+    "sha256": "e61f75f0705dd6a33b81dddbc93ee10d04ce711d3d4dad9f01f4e2f17d45c0d7"
+  },
+  "source_digest": "e61f75f0705dd6a33b81dddbc93ee10d04ce711d3d4dad9f01f4e2f17d45c0d7",
+  "sources": {
+    "README.md": {
+      "sha256": "e61f75f0705dd6a33b81dddbc93ee10d04ce711d3d4dad9f01f4e2f17d45c0d7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nabbrev HardinA229582Target.Row (q k : ℕ) := Fin k → Fin q\n\ndef HardinA229582Target.bondDefects {q k : ℕ}\n    (E : Finset (Fin k × Fin k)) (r t : HardinA229582Target.Row q k) : ℕ :=\n  (E.filter fun e => r e.1 = t e.2).card\n\ndef HardinA229582Target.tailDefects {q k : ℕ} (H V : Finset (Fin k × Fin k)) :\n    HardinA229582Target.Row q k → List (HardinA229582Target.Row q k) → ℕ\n  | _, [] => 0\n  | r, t :: ts =>\n    HardinA229582Target.bondDefects V r t + HardinA229582Target.bondDefects H t t +\n      HardinA229582Target.tailDefects H V t ts\n\ndef HardinA229582Target.defects {q k : ℕ} (H V : Finset (Fin k × Fin k)) :\n    List (HardinA229582Target.Row q k) → ℕ\n  | [] => 0\n  | r :: rs => HardinA229582Target.bondDefects H r r + HardinA229582Target.tailDefects H V r rs\n\ndef HardinA229582Target.horizontal : Finset (Fin 4 × Fin 4) :=\n  Finset.univ.image fun j : Fin 3 => (j.castSucc, j.succ)\n\ndef HardinA229582Target.antidiagonal : Finset (Fin 4 × Fin 4) :=\n  Finset.univ.image fun j : Fin 3 => (j.succ, j.castSucc)\n\n/-- Every smaller colour appears earlier in row-major order. -/\ndef HardinA229582Target.Normal {n : ℕ} (A : Fin n × Fin 4 → Fin 3) : Prop :=\n  ∀ (i : Fin n × Fin 4) (b : Fin 3), b < A i →\n    ∃ j : Fin n × Fin 4, finProdFinEquiv j < finProdFinEquiv i ∧ A j = b\n\nprivate instance hardinA229582DecidableNormal {n : ℕ} (A : Fin n × Fin 4 → Fin 3) :\n    Decidable (HardinA229582Target.Normal A) := by\n  unfold HardinA229582Target.Normal\n  infer_instance\n\n/-- Count normalized arrays with exactly one monochromatic bond. -/\ndef HardinA229582Target.a (n : ℕ) : ℕ :=\n  (Finset.univ.filter fun A : Fin n × Fin 4 → Fin 3 =>\n    HardinA229582Target.defects HardinA229582Target.horizontal HardinA229582Target.antidiagonal\n      (List.ofFn fun i j => A (i, j)) = 1 ∧ HardinA229582Target.Normal A).card\n\ndef wishpool_target_prop : Prop :=\n  ∀ t : ℕ, (HardinA229582Target.a (t + 4) : ℤ) =\n    18 * HardinA229582Target.a (t + 3) - 81 * HardinA229582Target.a (t + 2)\n",
+    "state": "preparing",
+    "target_digest": "86dc9641e25c257bee07605cf94fb6bb93eeb0a3c13c0d0cfa1541f05520f450"
+  },
+  "target_id": "proposition"
+}
